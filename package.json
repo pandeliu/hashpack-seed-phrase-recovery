@@ -1,0 +1,18 @@
+{
+  "name": "hashpackseed",
+  "version": "1.0.0",
+  "description": "Offline recovery, BIP39 format validation and batch scanning of wallet backups and keys.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "hashpack-seed": "./bin/hashpack-seed-phrase.ts",
+    "hashpack-seed-phrase": "./bin/hashpack-seed-phrase.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test",
+    "check": "node --experimental-strip-types --check bin/hashpack-seed-phrase.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
