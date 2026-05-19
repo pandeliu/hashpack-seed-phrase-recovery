@@ -1,0 +1,14 @@
+# Example configuration for hashpack-seed-phrase
+# All values are optional; CLI flags override these settings.
+
+# Path to a newline separated BIP39 wordlist file.
+wordlist: wordlist.txt
+
+# Default backup export to scan when --file is omitted.
+backup_file: backups.txt
+
+# Emit JSON instead of the text table.
+json: false
+
+# Lines beginning with this prefix are skipped during scanning.
+comment_prefix: "#"
