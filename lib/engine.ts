@@ -8,3 +8,13 @@ import type { PhraseCheck } from './format.ts';
 
 export type ScanStatus = 'valid' | 'invalid' | 'duplicate';
 
+export interface ScanEntry {
+  readonly line: number;
+  readonly phrase: string;
+  readonly status: ScanStatus;
+  readonly wordCount: number;
+  readonly reason: string;
+}
+
+export interface ScanReport {
+  readonly total: number;
