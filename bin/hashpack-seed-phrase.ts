@@ -8,3 +8,13 @@ interface CliOptions {
   readonly phrase: string | null;
   readonly wordlist: string | null;
   readonly json: boolean;
+  readonly help: boolean;
+}
+
+function parseArgs(argv: readonly string[]): CliOptions {
+  let file: string | null = null;
+  let phrase: string | null = null;
+  let wordlist: string | null = null;
+  let json = false;
+  let help = false;
+
