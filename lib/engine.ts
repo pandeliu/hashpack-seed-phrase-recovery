@@ -18,3 +18,13 @@ export interface ScanEntry {
 
 export interface ScanReport {
   readonly total: number;
+  readonly valid: number;
+  readonly invalid: number;
+  readonly duplicate: number;
+  readonly entries: readonly ScanEntry[];
+}
+
+export interface ScanOptions {
+  readonly words?: readonly string[];
+  readonly wordIndex?: Map<string, number>;
+}
