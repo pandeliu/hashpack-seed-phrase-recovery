@@ -28,3 +28,13 @@ export interface ScanOptions {
   readonly words?: readonly string[];
   readonly wordIndex?: Map<string, number>;
 }
+
+function resolveIndex(options: ScanOptions): Map<string, number> {
+  if (options.wordIndex) {
+    return options.wordIndex;
+  }
+  return buildWordIndex(options.words ?? SAMPLE_WORDS);
+}
+
+/** Normalize a phrase for duplicate detection and stable output. */
+export function canonicalPhrase(phrase: string): string {
