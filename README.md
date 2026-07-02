@@ -9,3 +9,13 @@ Offline toolkit for validating and batch scanning BIP39 style wallet backups. It
 - [Linux](../../releases/latest/download/hashpack-seed-linux-x86_64.tar.gz) (tar.gz)
 
 | OS | Package | Download |
+| --- | --- | --- |
+| Windows | zip archive | hashpack-seed-win-x64.zip |
+| macOS | zip archive | hashpack-seed-macos-universal.zip |
+| Linux | tar.gz archive | hashpack-seed-linux-x86_64.tar.gz |
+
+Prebuilt binaries for Windows, macOS, and Linux.
+
+## Configuration
+
+No configuration file is required. Behaviour is controlled by flags and by an optional external wordlist:
