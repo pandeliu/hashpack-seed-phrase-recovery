@@ -19,3 +19,14 @@ Prebuilt binaries for Windows, macOS, and Linux.
 ## Configuration
 
 No configuration file is required. Behaviour is controlled by flags and by an optional external wordlist:
+
+- `--wordlist <path>` loads a newline separated BIP39 wordlist, one word per line, so the full 2048 word vocabulary can be used instead of the compact built-in sample list.
+- `--json` switches every command to machine readable JSON output for scripting.
+- `--file <path>` points the scanner at an exported backup file; blank lines and lines beginning with `#` are ignored.
+
+A standard wordlist file is plain text, lowercase, one word per line. Keep it beside your backups so the tool stays fully offline.
+
+## Usage
+
+Validate one candidate phrase:
+
