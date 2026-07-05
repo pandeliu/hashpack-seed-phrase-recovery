@@ -38,3 +38,13 @@ function resolveIndex(options: ScanOptions): Map<string, number> {
 
 /** Normalize a phrase for duplicate detection and stable output. */
 export function canonicalPhrase(phrase: string): string {
+  return splitPhrase(phrase).join(' ');
+}
+
+/**
+ * Validate a single candidate phrase against the configured wordlist.
+ */
+export function checkPhrase(phrase: string, options: ScanOptions = {}): PhraseCheck {
+  return validatePhrase(phrase, resolveIndex(options));
+}
+
