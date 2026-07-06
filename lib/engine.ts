@@ -48,3 +48,13 @@ export function checkPhrase(phrase: string, options: ScanOptions = {}): PhraseCh
   return validatePhrase(phrase, resolveIndex(options));
 }
 
+/**
+ * Scan a list of raw lines (for example a wallet backup export) and report
+ * every candidate phrase with its validation status. Blank lines and comment
+ * lines starting with `#` are skipped. Duplicate phrases are counted once as
+ * valid and flagged as duplicates afterwards so batch reports stay stable.
+ */
+export function scanLines(lines: readonly string[], options: ScanOptions = {}): ScanReport {
+  const index = resolveIndex(options);
+  const entries: ScanEntry[] = [];
+  const seen = new Set<string>();
