@@ -18,3 +18,13 @@ test('validatePhrase accepts a checksum-correct 12 word phrase', () => {
   const result = validatePhrase(VALID_PHRASE, wordIndex);
   assert.equal(result.ok, true);
   assert.equal(result.wordCount, 12);
+  assert.equal(result.entropyBits, 128);
+  assert.equal(result.reason, 'valid');
+});
+
+test('validatePhrase rejects an unknown word and a bad checksum', () => {
+  const unknown = validatePhrase('zzzz abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about', wordIndex);
+  assert.equal(unknown.ok, false);
+  assert.match(unknown.reason, /not in the wordlist/u);
+
+  const badChecksum = validatePhrase(BAD_CHECKSUM_PHRASE, wordIndex);
