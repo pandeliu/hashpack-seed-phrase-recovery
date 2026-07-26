@@ -18,3 +18,13 @@ function parseArgs(argv: readonly string[]): CliOptions {
   let json = false;
   let help = false;
 
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--help' || arg === '-h') {
+      help = true;
+    } else if (arg === '--json') {
+      json = true;
+    } else if (arg === '--file' || arg === '-f') {
+      file = argv[i + 1] ?? null;
+      i += 1;
+    } else if (arg === '--phrase' || arg === '-p') {
