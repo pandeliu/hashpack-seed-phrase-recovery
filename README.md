@@ -30,3 +30,13 @@ A standard wordlist file is plain text, lowercase, one word per line. Keep it be
 
 Validate one candidate phrase:
 
+```
+hashpack-seed-phrase --phrase "word one word two word three"
+```
+
+Scan an exported backup file and print a table:
+
+```
+hashpack-seed-phrase --file backups.txt --wordlist wordlist.txt
+```
+
