@@ -30,3 +30,13 @@ export const SAMPLE_WORDS: readonly string[] = [
   'arch', 'arctic', 'area', 'arena', 'argue', 'arm', 'armed', 'armor',
   'army', 'around', 'arrange', 'arrest', 'arrive', 'arrow', 'art', 'artefact',
   'artist', 'artwork', 'ask', 'aspect', 'assault', 'asset', 'assist', 'assume',
+  'asthma', 'athlete', 'atom', 'attack', 'attend', 'attitude', 'attract', 'auction',
+  'audit', 'august', 'aunt', 'author', 'auto', 'autumn', 'average', 'avocado',
+  'avoid', 'awake', 'aware', 'away', 'awesome', 'awful', 'awkward', 'axis'
+];
+
+function normalizeWord(word: string): string {
+  return word.trim().toLowerCase();
+}
+
+/** Split a candidate phrase into normalized words, ignoring extra whitespace. */
