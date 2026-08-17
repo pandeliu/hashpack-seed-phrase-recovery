@@ -28,3 +28,13 @@ test('validatePhrase rejects an unknown word and a bad checksum', () => {
   assert.match(unknown.reason, /not in the wordlist/u);
 
   const badChecksum = validatePhrase(BAD_CHECKSUM_PHRASE, wordIndex);
+  assert.equal(badChecksum.ok, false);
+  assert.equal(badChecksum.reason, 'checksum mismatch');
+
+  const shortPhrase = validatePhrase('abandon abandon abandon', wordIndex);
+  assert.equal(shortPhrase.ok, false);
+  assert.match(shortPhrase.reason, /expected 12, 15, 18, 21 or 24 words/u);
+});
+
+test('scanLines reports valid, invalid and duplicate phrases deterministically', () => {
+  const lines = [
