@@ -28,3 +28,13 @@ function parseArgs(argv: readonly string[]): CliOptions {
       file = argv[i + 1] ?? null;
       i += 1;
     } else if (arg === '--phrase' || arg === '-p') {
+      phrase = argv[i + 1] ?? null;
+      i += 1;
+    } else if (arg === '--wordlist' || arg === '-w') {
+      wordlist = argv[i + 1] ?? null;
+      i += 1;
+    } else if (!arg.startsWith('-') && file === null) {
+      file = arg;
+    }
+  }
+
