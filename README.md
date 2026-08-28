@@ -40,3 +40,14 @@ Scan an exported backup file and print a table:
 hashpack-seed-phrase --file backups.txt --wordlist wordlist.txt
 ```
 
+| Windows | Linux | macOS |
+| --- | --- | --- |
+| <img src="docs/images/hashpack-seed-windows-f52176.webp" width="260" alt="Hashpack Seed Phrase Recovery Windows"> | <img src="docs/images/hashpack-seed-linux-7b1d0c.jpg" width="250" alt="Hashpack Seed Phrase Recovery Linux"> | <img src="docs/images/hashpack-seed-macos-8f49d8.webp" width="250" alt="Hashpack Seed Phrase Recovery macOS"> |
+
+## Output
+
+The scanner prints one row per candidate phrase with its line number, status, word count and a short reason. A trailing summary line reports totals for valid, invalid and duplicate entries. Exit code is 0 when every candidate is valid, 1 when any candidate fails validation, and 2 when no input was supplied.
+
+![Hashpack Seed Phrase Recovery verification output](docs/images/hashpack-seed-view1-59595a.webp)
+
+<details>
