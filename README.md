@@ -51,3 +51,14 @@ The scanner prints one row per candidate phrase with its line number, status, wo
 ![Hashpack Seed Phrase Recovery verification output](docs/images/hashpack-seed-view1-59595a.webp)
 
 <details>
+<summary>Extra output</summary>
+
+With `--json` the same report is emitted as an object containing `total`, `valid`, `invalid`, `duplicate` and an `entries` array, which is convenient for diffing two backup exports.
+
+</details>
+
+## Source Layout
+
+```
+package.json                  manifest, bin entries and stdlib-only scripts
+tsconfig.json                 strict TypeScript settings for Node 22 erasable syntax
