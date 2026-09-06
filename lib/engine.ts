@@ -58,3 +58,14 @@ export function scanLines(lines: readonly string[], options: ScanOptions = {}): 
   const index = resolveIndex(options);
   const entries: ScanEntry[] = [];
   const seen = new Set<string>();
+  let valid = 0;
+  let invalid = 0;
+  let duplicate = 0;
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const raw = lines[i].trim();
+    if (raw.length === 0 || raw.startsWith('#')) {
+      continue;
+    }
+
+    const canonical = canonicalPhrase(raw);
