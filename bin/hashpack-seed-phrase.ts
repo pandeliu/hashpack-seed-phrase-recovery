@@ -38,3 +38,13 @@ function parseArgs(argv: readonly string[]): CliOptions {
     }
   }
 
+  return { file, phrase, wordlist, json, help };
+}
+
+function usage(): string {
+  return [
+    'hashpack-seed-phrase — offline seed phrase validation and batch scanning',
+    '',
+    'Usage:',
+    '  hashpack-seed-phrase --phrase "word1 word2 ..."',
+    '  hashpack-seed-phrase --file backups.txt [--json]',
