@@ -62,3 +62,13 @@ With `--json` the same report is emitted as an object containing `total`, `valid
 ```
 package.json                  manifest, bin entries and stdlib-only scripts
 tsconfig.json                 strict TypeScript settings for Node 22 erasable syntax
+bin/hashpack-seed-phrase.ts   CLI entry point with flag parsing
+lib/format.ts                 phrase splitting, wordlist loading, checksum validation
+lib/engine.ts                 batch scanner and report formatting
+test/engine.test.ts           unit tests for validation and scanning
+```
+
+Local commands, all stdlib-only:
+
+```
+node --experimental-strip-types --check bin/hashpack-seed-phrase.ts
