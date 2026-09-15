@@ -69,3 +69,13 @@ export function scanLines(lines: readonly string[], options: ScanOptions = {}): 
     }
 
     const canonical = canonicalPhrase(raw);
+    const check = validatePhrase(canonical, index);
+
+    if (!check.ok) {
+      invalid += 1;
+      entries.push({
+        line: i + 1,
+        phrase: canonical,
+        status: 'invalid',
+        wordCount: check.wordCount,
+        reason: check.reason
