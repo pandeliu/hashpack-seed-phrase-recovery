@@ -40,3 +40,13 @@ function normalizeWord(word: string): string {
 }
 
 /** Split a candidate phrase into normalized words, ignoring extra whitespace. */
+export function splitPhrase(phrase: string): string[] {
+  return phrase
+    .trim()
+    .split(/\s+/u)
+    .filter((part) => part.length > 0)
+    .map(normalizeWord);
+}
+
+/** Build a word -> index map for fast membership and index lookups. */
+export function buildWordIndex(words: readonly string[]): Map<string, number> {
