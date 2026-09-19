@@ -48,3 +48,14 @@ function usage(): string {
     'Usage:',
     '  hashpack-seed-phrase --phrase "word1 word2 ..."',
     '  hashpack-seed-phrase --file backups.txt [--json]',
+    '',
+    'Options:',
+    '  -p, --phrase <text>     validate a single candidate phrase',
+    '  -f, --file <path>       scan a file of candidate phrases, one per line',
+    '  -w, --wordlist <path>   newline separated BIP39 wordlist file',
+    '      --json              emit machine readable JSON output',
+    '  -h, --help              show this help text'
+  ].join('\n');
+}
+
+function main(): number {
