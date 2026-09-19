@@ -50,3 +50,14 @@ export function splitPhrase(phrase: string): string[] {
 
 /** Build a word -> index map for fast membership and index lookups. */
 export function buildWordIndex(words: readonly string[]): Map<string, number> {
+  const index = new Map<string, number>();
+  for (let i = 0; i < words.length; i += 1) {
+    const word = normalizeWord(words[i]);
+    if (word.length > 0 && !index.has(word)) {
+      index.set(word, i);
+    }
+  }
+  return index;
+}
+
+/** Load a newline separated wordlist file, one word per line. */
