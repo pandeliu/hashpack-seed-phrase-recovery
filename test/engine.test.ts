@@ -38,3 +38,13 @@ test('validatePhrase rejects an unknown word and a bad checksum', () => {
 
 test('scanLines reports valid, invalid and duplicate phrases deterministically', () => {
   const lines = [
+    '# wallet backup export',
+    '',
+    VALID_PHRASE,
+    'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon',
+    `  ${VALID_PHRASE.toUpperCase()}  `
+  ];
+
+  const report = scanLines(lines, { wordIndex });
+  assert.equal(report.total, 3);
+  assert.equal(report.valid, 1);
