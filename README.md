@@ -72,3 +72,14 @@ Local commands, all stdlib-only:
 
 ```
 node --experimental-strip-types --check bin/hashpack-seed-phrase.ts
+node --experimental-strip-types --test
+```
+
+## Limitations
+
+- The built-in wordlist is a compact sample; pass `--wordlist` with a full BIP39 list for complete coverage.
+- Validation covers format and checksum only. It does not derive keys, query balances or prove ownership of any wallet.
+- Duplicate detection is exact after whitespace and casing normalization; phrases with different word order are treated as distinct candidates.
+- This tool is for legitimate recovery of your own backups. Only run it on machines you control and never paste real phrases into untrusted services.
+
+Licensed under the MIT License, see [LICENSE](LICENSE).
