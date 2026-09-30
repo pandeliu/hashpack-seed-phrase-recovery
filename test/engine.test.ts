@@ -48,3 +48,13 @@ test('scanLines reports valid, invalid and duplicate phrases deterministically',
   const report = scanLines(lines, { wordIndex });
   assert.equal(report.total, 3);
   assert.equal(report.valid, 1);
+  assert.equal(report.invalid, 1);
+  assert.equal(report.duplicate, 1);
+  assert.deepEqual(
+    report.entries.map((entry) => entry.status),
+    ['valid', 'invalid', 'duplicate']
+  );
+  assert.equal(report.entries[0].line, 3);
+  assert.equal(report.entries[2].phrase, VALID_PHRASE);
+
+  const rendered = formatReport(report);
