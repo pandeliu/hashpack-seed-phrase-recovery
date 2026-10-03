@@ -58,3 +58,13 @@ test('scanLines reports valid, invalid and duplicate phrases deterministically',
   assert.equal(report.entries[2].phrase, VALID_PHRASE);
 
   const rendered = formatReport(report);
+  assert.match(rendered, /total=3 valid=1 invalid=1 duplicate=1/u);
+});
+
+test('checkPhrase and splitPhrase normalize whitespace and casing', () => {
+  const messy = '  ABANDON   abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon ABOUT ';
+  assert.deepEqual(splitPhrase(messy).slice(0, 2), ['abandon', 'abandon']);
+  const result = checkPhrase(messy, { wordIndex });
+  assert.equal(result.ok, true);
+  assert.equal(result.wordCount, 12);
+});
