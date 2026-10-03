@@ -79,3 +79,13 @@ export function scanLines(lines: readonly string[], options: ScanOptions = {}): 
         status: 'invalid',
         wordCount: check.wordCount,
         reason: check.reason
+      });
+      continue;
+    }
+
+    if (seen.has(canonical)) {
+      duplicate += 1;
+      entries.push({
+        line: i + 1,
+        phrase: canonical,
+        status: 'duplicate',
