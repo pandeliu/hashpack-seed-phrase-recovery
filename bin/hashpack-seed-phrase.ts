@@ -59,3 +59,13 @@ function usage(): string {
 }
 
 function main(): number {
+  const options = parseArgs(process.argv.slice(2));
+
+  if (options.help) {
+    process.stdout.write(`${usage()}\n`);
+    return 0;
+  }
+
+  const words = options.wordlist ? loadWordlistFile(options.wordlist) : SAMPLE_WORDS;
+  const wordIndex = buildWordIndex(words);
+
