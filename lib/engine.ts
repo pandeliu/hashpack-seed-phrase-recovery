@@ -89,3 +89,13 @@ export function scanLines(lines: readonly string[], options: ScanOptions = {}): 
         line: i + 1,
         phrase: canonical,
         status: 'duplicate',
+        wordCount: check.wordCount,
+        reason: 'duplicate of an earlier phrase'
+      });
+      continue;
+    }
+
+    seen.add(canonical);
+    valid += 1;
+    entries.push({
+      line: i + 1,
