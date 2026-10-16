@@ -69,3 +69,13 @@ function main(): number {
   const words = options.wordlist ? loadWordlistFile(options.wordlist) : SAMPLE_WORDS;
   const wordIndex = buildWordIndex(words);
 
+  if (options.phrase !== null) {
+    const result = checkPhrase(options.phrase, { wordIndex });
+    if (options.json) {
+      process.stdout.write(`${JSON.stringify(result)}\n`);
+    } else {
+      const verdict = result.ok ? 'valid' : 'invalid';
+      process.stdout.write(
+        `${verdict}: ${result.wordCount} words, ${result.entropyBits} entropy bits (${result.reason})\n`
+      );
+    }
