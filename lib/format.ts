@@ -61,3 +61,14 @@ export function buildWordIndex(words: readonly string[]): Map<string, number> {
 }
 
 /** Load a newline separated wordlist file, one word per line. */
+export function loadWordlistFile(path: string): string[] {
+  const raw = readFileSync(path, 'utf8');
+  return raw
+    .split(/\r?\n/u)
+    .map((line) => normalizeWord(line))
+    .filter((line) => line.length > 0 && !line.startsWith('#'));
+}
+
+/** Number of checksum bits implied by a phrase length. */
+export function checksumBitsFor(wordCount: number): number {
+  return Math.floor(wordCount / 3);
