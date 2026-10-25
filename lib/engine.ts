@@ -99,3 +99,13 @@ export function scanLines(lines: readonly string[], options: ScanOptions = {}): 
     valid += 1;
     entries.push({
       line: i + 1,
+      phrase: canonical,
+      status: 'valid',
+      wordCount: check.wordCount,
+      reason: check.reason
+    });
+  }
+
+  return {
+    total: entries.length,
+    valid,
