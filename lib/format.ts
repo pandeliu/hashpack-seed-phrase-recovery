@@ -72,3 +72,13 @@ export function loadWordlistFile(path: string): string[] {
 /** Number of checksum bits implied by a phrase length. */
 export function checksumBitsFor(wordCount: number): number {
   return Math.floor(wordCount / 3);
+}
+
+/** Number of entropy bits implied by a phrase length. */
+export function entropyBitsFor(wordCount: number): number {
+  return (wordCount * 11) - checksumBitsFor(wordCount);
+}
+
+/**
+ * Validate a candidate BIP39 mnemonic: word count, wordlist membership and
+ * checksum. The checksum is derived from the entropy bits of the phrase, so a
