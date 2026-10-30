@@ -109,3 +109,13 @@ export function scanLines(lines: readonly string[], options: ScanOptions = {}): 
   return {
     total: entries.length,
     valid,
+    invalid,
+    duplicate,
+    entries
+  };
+}
+
+/** Render a scan report as a compact, deterministic text table. */
+export function formatReport(report: ScanReport): string {
+  const header = 'line  status     words  detail';
+  const rows = report.entries.map((entry) => {
