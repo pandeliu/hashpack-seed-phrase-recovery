@@ -82,3 +82,13 @@ export function entropyBitsFor(wordCount: number): number {
 /**
  * Validate a candidate BIP39 mnemonic: word count, wordlist membership and
  * checksum. The checksum is derived from the entropy bits of the phrase, so a
+ * phrase that is only partially correct is reported as invalid.
+ */
+export function validatePhrase(phrase: string, wordIndex: Map<string, number>): PhraseCheck {
+  const words = splitPhrase(phrase);
+  const wordCount = words.length;
+
+  if (!VALID_WORD_COUNTS.includes(wordCount)) {
+    return {
+      ok: false,
+      wordCount,
