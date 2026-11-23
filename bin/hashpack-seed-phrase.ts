@@ -79,3 +79,13 @@ function main(): number {
         `${verdict}: ${result.wordCount} words, ${result.entropyBits} entropy bits (${result.reason})\n`
       );
     }
+    return result.ok ? 0 : 1;
+  }
+
+  if (options.file !== null) {
+    const content = readFileSync(options.file, 'utf8');
+    const report = scanLines(content.split(/\r?\n/u), { wordIndex });
+    if (options.json) {
+      process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+    } else {
+      process.stdout.write(`${formatReport(report)}\n`);
