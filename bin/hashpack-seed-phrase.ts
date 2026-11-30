@@ -89,3 +89,13 @@ function main(): number {
       process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
     } else {
       process.stdout.write(`${formatReport(report)}\n`);
+    }
+    return report.invalid > 0 ? 1 : 0;
+  }
+
+  process.stderr.write('no input given; pass --phrase or --file\n');
+  process.stderr.write(`${usage()}\n`);
+  return 2;
+}
+
+process.exitCode = main();
