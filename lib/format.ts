@@ -92,3 +92,14 @@ export function validatePhrase(phrase: string, wordIndex: Map<string, number>): 
     return {
       ok: false,
       wordCount,
+      entropyBits: 0,
+      reason: `expected 12, 15, 18, 21 or 24 words, got ${wordCount}`
+    };
+  }
+
+  const entropyBits = entropyBitsFor(wordCount);
+  const checksumBits = checksumBitsFor(wordCount);
+  const bitString: string[] = [];
+
+  for (let i = 0; i < words.length; i += 1) {
+    const index = wordIndex.get(words[i]);
