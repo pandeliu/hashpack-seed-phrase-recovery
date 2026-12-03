@@ -103,3 +103,14 @@ export function validatePhrase(phrase: string, wordIndex: Map<string, number>): 
 
   for (let i = 0; i < words.length; i += 1) {
     const index = wordIndex.get(words[i]);
+    if (index === undefined) {
+      return {
+        ok: false,
+        wordCount,
+        entropyBits,
+        reason: `word ${i + 1} is not in the wordlist: ${words[i]}`
+      };
+    }
+    bitString.push(index.toString(2).padStart(11, '0'));
+  }
+
