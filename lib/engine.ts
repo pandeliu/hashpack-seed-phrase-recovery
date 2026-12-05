@@ -119,3 +119,13 @@ export function scanLines(lines: readonly string[], options: ScanOptions = {}): 
 export function formatReport(report: ScanReport): string {
   const header = 'line  status     words  detail';
   const rows = report.entries.map((entry) => {
+    const line = String(entry.line).padStart(4, ' ');
+    const status = entry.status.padEnd(9, ' ');
+    const words = String(entry.wordCount).padStart(5, ' ');
+    return `${line}  ${status}  ${words}  ${entry.reason}`;
+  });
+  const summary =
+    `total=${report.total} valid=${report.valid} ` +
+    `invalid=${report.invalid} duplicate=${report.duplicate}`;
+  return [header, ...rows, summary].join('\n');
+}
