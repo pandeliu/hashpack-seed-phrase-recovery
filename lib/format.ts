@@ -114,3 +114,13 @@ export function validatePhrase(phrase: string, wordIndex: Map<string, number>): 
     bitString.push(index.toString(2).padStart(11, '0'));
   }
 
+  const bits = bitString.join('');
+  const entropyHex = bits.slice(0, entropyBits);
+  const providedChecksum = bits.slice(entropyBits, entropyBits + checksumBits);
+
+  const entropyBytes = new Uint8Array(entropyHex.length / 8);
+  for (let i = 0; i < entropyBytes.length; i += 1) {
+    entropyBytes[i] = Number.parseInt(entropyHex.slice(i * 8, i * 8 + 8), 2);
+  }
+
+  const digest = createHash('sha256').update(entropyBytes).digest();
