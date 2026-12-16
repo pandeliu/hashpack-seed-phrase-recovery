@@ -124,3 +124,13 @@ export function validatePhrase(phrase: string, wordIndex: Map<string, number>): 
   }
 
   const digest = createHash('sha256').update(entropyBytes).digest();
+  const digestBits = Array.from(digest)
+    .map((byte) => byte.toString(2).padStart(8, '0'))
+    .join('')
+    .slice(0, checksumBits);
+
+  if (providedChecksum !== digestBits) {
+    return {
+      ok: false,
+      wordCount,
+      entropyBits,
