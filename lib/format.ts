@@ -134,3 +134,14 @@ export function validatePhrase(phrase: string, wordIndex: Map<string, number>): 
       ok: false,
       wordCount,
       entropyBits,
+      reason: 'checksum mismatch'
+    };
+  }
+
+  return {
+    ok: true,
+    wordCount,
+    entropyBits,
+    reason: 'valid'
+  };
+}
